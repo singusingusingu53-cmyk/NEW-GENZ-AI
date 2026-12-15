@@ -3,99 +3,127 @@
 <html lang="sw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b20">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
 <title>NEW GENZ AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100b20;color:white;font-family:Arial}
-header{padding:18px;background:#1c1235;text-align:center;border-bottom:1px solid #49336d}
-.logo{font-size:25px;color:#d8b4fe;font-weight:bold}
-header small{color:#c4b5d8}
-main{max-width:700px;margin:auto;padding:15px}
-.status{text-align:center;color:#c4b5d8;padding:15px}
-.chat{height:55vh;min-height:300px;overflow-y:auto;padding:12px;background:#1c1235;border-radius:15px}
-.message{padding:12px 14px;margin:10px 0;border-radius:13px;max-width:85%;line-height:1.5;white-space:pre-wrap}
-.user{background:#7134b5;margin-left:auto}
-.bot{background:#34234b;margin-right:auto}
-.controls{display:flex;gap:8px;margin-top:12px}
-textarea{flex:1;min-width:0;resize:none;height:55px;padding:13px;background:#211632;color:white;border:1px solid #68449a;border-radius:12px;font-size:15px}
-button{border:0;border-radius:12px;padding:12px;background:#9333ea;color:white;font-weight:bold}
-.send{width:75px}
-.actions{display:flex;gap:10px;margin-top:12px}
-.actions button{flex:1;background:#302044}
-footer{text-align:center;color:#9381a8;padding:20px}
+body{margin:0;background:#090817;color:white;font-family:Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#100e20;padding:22px 15px;border-right:1px solid #29243e}
+.logo{font-size:23px;font-weight:bold;color:#bd8cff;margin-bottom:35px}
+.logo span{color:#fff}
+.menu button{width:100%;padding:14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#c9c3d8;text-align:left;font-size:15px;cursor:pointer}
+.menu button:hover,.menu button.active{background:#292044;color:#d8b5ff}
+.profile{margin-top:40px;color:#aaa;font-size:12px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:20px 25px;border-bottom:1px solid #29243e;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;font-size:19px}
+.status{font-size:12px;color:#8ee6b2}
+.content{flex:1;max-width:900px;width:100%;margin:auto;padding:30px 20px;display:flex;flex-direction:column}
+.hero{text-align:center;margin:35px 0 25px}
+.avatar{width:105px;height:105px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#6739a9,#17112d);border:2px solid #bd8cff;box-shadow:0 0 35px #8b4bd855}
+.hero h1{font-size:30px;margin:20px 0 8px}
+.hero h1 span{color:#bd8cff}
+.hero p{color:#aaa;line-height:1.6}
+.messages{flex:1;min-height:120px}
+.msg{padding:14px 17px;border-radius:15px;margin:12px 0;max-width:85%;line-height:1.5;white-space:pre-wrap}
+.bot{background:#1b1830;border:1px solid #342a50}
+.user{background:#58369a;margin-left:auto}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.tools button{background:#171429;border:1px solid #39304e;color:#d9c8f3;padding:10px 14px;border-radius:10px;cursor:pointer}
+.tools button:hover{border-color:#bd8cff}
+.input-area{background:#171429;border:1px solid #403456;border-radius:17px;padding:10px;display:flex;gap:8px;align-items:center}
+.input-area input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font-size:15px}
+.send{background:#9b65e8;color:white;border:0;border-radius:12px;padding:13px 18px;font-weight:bold;cursor:pointer}
+.note{text-align:center;color:#777;font-size:11px;margin-top:12px}
+@media(max-width:650px){
+.sidebar{width:65px;padding:15px 7px}
+.logo{font-size:12px;text-align:center;word-break:break-word}
+.menu button{font-size:0;text-align:center;padding:14px 3px}
+.menu button::first-letter{font-size:19px}
+.profile{display:none}
+header{padding:17px}
+.hero h1{font-size:25px}
+}
 </style>
 </head>
 <body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">NEW <span>GENZ</span> AI</div>
+<div class="menu">
+<button class="active" onclick="showTool('Chat AI')">💬 Chat AI</button>
+<button onclick="showTool('Image AI')">🎨 Image AI</button>
+<button onclick="showTool('Video AI')">🎬 Video AI</button>
+<button onclick="showTool('Voice AI')">🎙️ Voice AI</button>
+<button onclick="showTool('Study AI')">📚 Study AI</button>
+<button onclick="showTool('Research AI')">🔎 Research AI</button>
+<button onclick="showTool('Coding AI')">💻 Coding AI</button>
+<button onclick="showTool('Library')">📁 Library</button>
+</div>
+<div class="profile">THE NEXT GENERATION<br>OF INTELLIGENCE</div>
+</aside>
+
+<main class="main">
 <header>
-<div class="logo">NEW GENZ AI</div>
-<small>THE NEXT GENERATION OF INTELLIGENCE</small>
+<h2 id="pageTitle">NEW GENZ AI</h2>
+<div class="status">● SYSTEM ONLINE</div>
 </header>
-<main>
-<div class="status">✦ GENZ AI CHAT</div>
-<div class="chat" id="chat">
-<div class="message bot">Habari! Karibu NEW GENZ AI. Mimi ni msaidizi wako wa AI. Tuanzie wapi leo?</div>
+
+<section class="content">
+<div class="hero">
+<div class="avatar">👩🏻‍💻</div>
+<h1>Hello, I'm <span>GENZ</span></h1>
+<p>Your next-generation AI assistant.<br>
+Think beyond. Build the future.</p>
 </div>
-<div class="controls">
-<textarea id="input" placeholder="Andika ujumbe wako..."></textarea>
-<button class="send" onclick="send()">Tuma</button>
+
+<div class="messages" id="messages">
+<div class="msg bot">Karibu NEW GENZ AI! 👋<br>Unaweza kuandika ujumbe wako hapa. Unataka tufanye nini leo?</div>
 </div>
-<div class="actions">
-<button onclick="newChat()">Mazungumzo mapya</button>
-<button onclick="clearChat()">Futa historia</button>
+
+<div class="tools">
+<button onclick="showTool('Image AI')">🎨 Image</button>
+<button onclick="showTool('Video AI')">🎬 Video</button>
+<button onclick="showTool('Voice AI')">🎙️ Voice</button>
+<button onclick="showTool('Study AI')">📚 Study</button>
 </div>
+
+<div class="input-area">
+<input id="message" placeholder="Andika ujumbe wako hapa..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">➤</button>
+</div>
+<div class="note">NEW GENZ AI • THE FUTURE STARTS HERE</div>
+</section>
 </main>
-<footer>NEW GENZ AI © 2026</footer>
+</div>
+
 <script>
-const chat=document.getElementById("chat");
-const input=document.getElementById("input");
-
-function addMessage(text,type){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+function sendMessage(){
+ const input=document.getElementById('message');
+ const value=input.value.trim();
+ if(!value)return;
+ const box=document.getElementById('messages');
+ const user=document.createElement('div');
+ user.className='msg user';
+ user.textContent=value;
+ box.appendChild(user);
+ input.value='';
+ const reply=document.createElement('div');
+ reply.className='msg bot';
+ reply.textContent='Ujumbe wako umepokelewa! Muonekano wa Chat umeandaliwa. Ili AI iweze kujibu maswali kwa akili halisi, tunahitaji kuunganisha AI backend.';
+ box.appendChild(reply);
+ box.scrollTop=box.scrollHeight;
 }
-
-function save(){
- localStorage.setItem("genz_history",chat.innerHTML);
+function showTool(name){
+ document.getElementById('pageTitle').textContent=name;
+ const box=document.getElementById('messages');
+ const msg=document.createElement('div');
+ msg.className='msg bot';
+ msg.textContent=name+' imechaguliwa. Sehemu hii itajengwa na kuunganishwa katika hatua inayofuata.';
+ box.appendChild(msg);
 }
-
-function send(){
- const text=input.value.trim();
- if(!text)return;
- addMessage(text,"user");
- input.value="";
- save();
- addMessage("Ujumbe wako umepokelewa. AI Brain bado inahitaji kuunganishwa na AI model ili iweze kujibu kwa akili halisi.","bot");
- save();
-}
-
-function newChat(){
- chat.innerHTML="";
- addMessage("Karibu tena! Tuanzie mazungumzo mapya.","bot");
- save();
-}
-
-function clearChat(){
- if(confirm("Una uhakika unataka kufuta historia?")){
- chat.innerHTML="";
- addMessage("Habari! Karibu NEW GENZ AI.","bot");
- save();
- }
-}
-
-const history=localStorage.getItem("genz_history");
-if(history)chat.innerHTML=history;
-
-input.addEventListener("keydown",function(e){
- if(e.key==="Enter"&&!e.shiftKey){
- e.preventDefault();send();
- }
-});
 </script>
 </body>
 </html>
-
