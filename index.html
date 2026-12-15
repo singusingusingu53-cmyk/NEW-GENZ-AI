@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<title>NEW GENZ AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100b20;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ background:#1c1235;
+ border-bottom:1px solid #49336d;
+}
+.logo{font-size:29px;font-weight:bold;color:#c9a5ff}
+header p{color:#c4b5d8}
+main{max-width:650px;margin:auto;padding:20px}
+.avatar{
+ width:105px;height:105px;border-radius:50%;
+ margin:25px auto 12px;
+ background:linear-gradient(135deg,#a855f7,#29134b);
+ display:flex;align-items:center;justify-content:center;
+ font-size:48px;border:3px solid #d8b4fe;
+}
+h2{text-align:center}
+.welcome{text-align:center;color:#c4b5d8}
+.panel{
+ background:#1c1235;border:1px solid #49336d;
+ padding:17px;border-radius:16px;margin-top:22px;
+}
+textarea{
+ width:100%;height:110px;resize:vertical;
+ background:#100b20;color:white;
+ border:1px solid #68449a;border-radius:12px;
+ padding:13px;font-size:16px;outline:none;
+}
+button{
+ background:#9333ea;color:white;border:0;
+ padding:13px 20px;border-radius:12px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+.send{width:100%;margin-top:12px}
+#answer{white-space:pre-wrap;color:#e9d5ff;line-height:1.6}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{
+ background:#291b43;padding:15px;border-radius:12px;
+ text-align:center;color:#e9d5ff;
+}
+footer{text-align:center;color:#8e7da8;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NEW GENZ AI</div>
+ <p>THE NEXT GENERATION OF INTELLIGENCE</p>
+</header>
+<main>
+ <div class="avatar">✦</div>
+ <h2>Hello, I'm GENZ AI</h2>
+ <p class="welcome">Your future intelligent AI assistant.</p>
+
+ <section class="panel">
+  <h3>Chat with GENZ</h3>
+  <textarea id="message" placeholder="Andika ujumbe wako hapa..."></textarea>
+  <button class="send" onclick="reply()">Send Message</button>
+  <p id="answer">Karibu NEW GENZ AI! Mfumo wako unaanza hapa.</p>
+ </section>
+
+ <section class="panel">
+  <h3>AI Capabilities</h3>
+  <div class="features">
+   <div class="feature">💬 Chat AI</div>
+   <div class="feature">🎨 Image AI</div>
+   <div class="feature">🎬 Video AI</div>
+   <div class="feature">🎙️ Voice AI</div>
+   <div class="feature">📚 Study AI</div>
+   <div class="feature">🌍 Research AI</div>
+   <div class="feature">💻 Coding AI</div>
+   <div class="feature">🛡️ Security AI</div>
+  </div>
+ </section>
+</main>
+<footer>NEW GENZ AI © 2026</footer>
+<script>
+function reply(){
+ const msg=document.getElementById("message").value.trim();
+ const answer=document.getElementById("answer");
+ if(!msg){answer.textContent="Tafadhali andika ujumbe kwanza.";return;}
+ answer.textContent="Ujumbe wako umepokelewa: "+msg+
+ "\n\nAI Brain itaunganishwa katika hatua inayofuata.";
+}
+</script>
+</body>
+</html>
